@@ -85,17 +85,16 @@ def get_camera_points():
             "name": "Intersection 1",
             "lat": 33.589886,
             "lng": -7.603869,
-            "url": "http://192.168.0.101:8080/video"  # Exemple de caméra
+            "url": ""  # Configurez une source locale hors dépôt.
         },
         {
             "id": "cam2",
             "name": "Boulevard Zerktouni",
             "lat": 33.586532,
             "lng": -7.611334,
-            "url": "http://192.168.0.102:8080/video"
+            "url": ""
         }
     ]
 CAMERA_POINTS = [
-    {"id": "cam1", "name": "Avenue Hassan II", "lat": 33.5898, "lng": -7.6038, "url": "http://195.200.199.8/mjpg/video.mjpg"},
-    {"id": "cam2", "name": "Route de Casa", "lat": 33.5731, "lng": -7.5898, "url": "http://184.72.239.149/vod/mp4:BigBuckBunny_115k.mov"},
+    # Les caméras externes ne sont pas fournies par défaut.
 ]

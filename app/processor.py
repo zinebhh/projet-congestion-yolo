@@ -160,8 +160,6 @@ def detect_image_objects(file_storage: FileStorage):
 def analyser_flux_video(url, camera_id):
     cap = cv2.VideoCapture(url)
     vehicle_counts = []
-    speeds = []
-    distances = []
 
     t_start = time.time()
     frame_skip = 5  # pour sauter des frames et éviter surcharge
@@ -179,20 +177,13 @@ def analyser_flux_video(url, camera_id):
         detections = results.xyxy[0]
 
         count = 0
-        frame_speeds = []
-        frame_distances = []
 
         for *box, conf, cls in detections:
             label = model.names[int(cls)]
             if label in ['car', 'truck', 'motorbike', 'bus']:
                 count += 1
-                # Dummy estimation — à remplacer par distance réelle + tracking
-                frame_speeds.append(np.random.uniform(20, 70))  
-                frame_distances.append(np.random.uniform(5, 30))
 
         vehicle_counts.append(count)
-        speeds += frame_speeds
-        distances += frame_distances
 
         frame_count += 1
 
@@ -202,8 +193,8 @@ def analyser_flux_video(url, camera_id):
     return {
         'camera_id': camera_id,
         'vehicle_count': sum(vehicle_counts) // len(vehicle_counts) if vehicle_counts else 0,
-        'avg_speed': round(np.mean(speeds), 2) if speeds else 0,
-        'avg_distance': round(np.mean(distances), 2) if distances else 0,
+        'avg_speed': None,  # Pas de calibration caméra disponible.
+        'avg_distance': None,
         'duration': round(t_end - t_start, 2)
     }
 

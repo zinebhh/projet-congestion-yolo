@@ -1,7 +1,6 @@
-flask
-gunicorn
-opencv-python
-ultralytics
-numpy
-pandas
-Pillow
+Flask>=3.0,<4
+numpy>=1.26,<3
+opencv-python>=4.8,<6
+ultralytics>=8.2,<9
+# Optional: enables stable IDs across video frames.
+deep-sort-realtime>=1.3,<2

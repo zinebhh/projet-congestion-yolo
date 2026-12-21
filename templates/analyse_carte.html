@@ -105,15 +105,15 @@
                 document.getElementById("video-player").style.display = "block";
 
                 // Simuler les statistiques
-                document.getElementById("vehicle-count").textContent = Math.floor(Math.random() * 100);
-                document.getElementById("density").textContent = ["Faible", "Modérée", "Élevée"][Math.floor(Math.random() * 3)];
-                document.getElementById("avg-speed").textContent = (20 + Math.random() * 50).toFixed(1) + " km/h";
+                document.getElementById("vehicle-count").textContent = "—";
+                document.getElementById("density").textContent = "Indisponible";
+                document.getElementById("avg-speed").textContent = "Non mesurée";
             });
         });
     }
 </script>
 
 <script async defer
-    src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDF58SjUsgnh9CXjad_h8Nh_LmHkgIlSCM&callback=initMap">
+    src="https://maps.googleapis.com/maps/api/js?callback=initMap">
 </script>
 {% endblock %}

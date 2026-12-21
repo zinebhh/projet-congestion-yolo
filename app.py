@@ -35,7 +35,7 @@ from app.utils import camera,analyzer   # ou ton objet de capture
 # ------------------- CONFIGURATION -------------------
 
 app = Flask(__name__)
-app.secret_key = "your-secret-key"
+app.secret_key = os.getenv("FLASK_SECRET_KEY") or os.urandom(32)
 
 # Définition des chemins
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
@@ -53,7 +53,7 @@ app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 app.config['OUTPUT_FOLDER'] = OUTPUT_FOLDER
 app.config['STATIC_FOLDER'] = 'static'
 app.config['ANNOTATED_FOLDER'] = ANNOTATED_FOLDER
-app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///C:/python/project-root/database.db'
+app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///' + os.path.join(BASE_DIR, 'instance', 'database.db')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
 db = SQLAlchemy(app)
@@ -238,14 +238,14 @@ def dashboard():
             "name": "Caméra Live - Berlin",
             "lat": 52.52,
             "lng": 13.405,
-            "url": "http://91.191.213.70/mjpg/video.mjpg"
+            "url": ""
         },
         {
             "id": "cam2",
             "name": "Caméra Live - Casablanca",
             "lat": 33.5898,
             "lng": -7.6038,
-            "url": "http://213.230.113.4:81/mjpg/video.mjpg"
+            "url": ""
         }
     ]
 
@@ -535,10 +535,7 @@ def camera_direct():
 @login_required
 def analyse_carte():
     points = [
-        {"id": "cam1", "name": "Avenue Hassan II", "lat": 33.5898, "lng": -7.6038, "url": "http://195.200.199.8/mjpg/video.mjpg"},
-        {"id": "cam2", "name": "Route de Casa", "lat": 33.5731, "lng": -7.5898, "url": "http://184.72.239.149/vod/mp4:BigBuckBunny_115k.mov"},
-        {"id": "cam3", "name": "Boulevard Zerktouni", "lat": 33.5800, "lng": -7.6100, "url": "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4"},
-        {"id": "cam4", "name": "Place des Nations Unies", "lat": 33.5940, "lng": -7.6020, "url": "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_1MB.mp4"},
+        # Aucune caméra externe n'est préconfigurée; utilisez les uploads locaux.
     ]
     return render_template("analyse_carte.html", points=points)
 
@@ -641,12 +638,6 @@ def formation():
 # ------------------- DB INIT + RUN -------------------
 with app.app_context():
     db.create_all()
-    if not User.query.filter_by(email="admin@example.com").first():
-        hashed_pw = generate_password_hash("admin123")
-        user = User(username="Admin", email="admin@example.com", password=hashed_pw)
-        db.session.add(user)
-        db.session.commit()
-        print("Utilisateur admin créé : admin@example.com / admin123")
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=False)
